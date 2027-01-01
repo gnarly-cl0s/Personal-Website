@@ -37,13 +37,13 @@ skills:
 
 - name: Python Development
   logo: /images/sections/skills/python.png
-  summary: "Currently my coding prefernce to automate a variety of security tasks, including fuzzing API endpoints to identify vulnerabilities and ensure robustness during security testing. My experience includes interacting with services that have unique interfaces, such as gRPC, by building custom scripts to streamline testing processes. By writing tailored Python tools, I can efficiently manipulate payloads, handle edge cases, and integrate testing workflows for enhanced coverage and accuracy."
+  summary: "Currently my coding preference to automate a variety of security tasks, including fuzzing API endpoints to identify vulnerabilities and ensure robustness during security testing. My experience includes interacting with services that have unique interfaces, such as gRPC, by building custom scripts to streamline testing processes. By writing tailored Python tools, I can efficiently manipulate payloads, handle edge cases, and integrate testing workflows for enhanced coverage and accuracy."
   categories: ["basic", "language"]
   url: "https://www.python.org/"
 
 - name: PowerShell
   logo: /images/sections/skills/powershell.png
-  summary: "Used in conjuction with Azure to assist with automating cloud deployments while studying for AZ500. It also proves handy when performing Active Directory enumeration and exploitation during internal penetration testing engagements."
+  summary: "Used in conjunction with Azure to assist with automating cloud deployments while studying for AZ500. It also proves handy when performing Active Directory enumeration and exploitation during internal penetration testing engagements."
   categories: ["language"]
   url: "https://learn.microsoft.com/en-us/powershell/"
 

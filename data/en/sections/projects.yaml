@@ -45,5 +45,5 @@ projects:
   timeline: "January 2025 - Present"
   repo: https://github.com/gnarly-cl0s/Threat-Intel
   #url: ""
-  summary: Personal repo where I host Graylog and Grafana config settings. See my blog post incase you are interested in setting up your own Threat Intel platform.
+  summary: Personal repo where I host Graylog and Grafana config settings. See my blog post in case you are interested in setting up your own Threat Intel platform.
   tags: ["hobby", "security", "purple-team"]
