@@ -1,0 +1,11 @@
+# "Selected work" on the homepage. The whole section disappears if this file is missing.
+heading: Selected work
+items:
+  - title: Java deserialization in enterprise SIP products
+    text: During authorized testing, I found unsafe Java deserialization in products that use SIP in enterprise environments, and showed it could lead to remote code execution. It’s the finding I’m proudest of.
+  - title: AI agents with too much power
+    text: In recent MCP and agent-to-agent tests, I’ve found confused deputy flaws, where an agent uses its access for someone who shouldn’t have it, and actions that ran with no human approval. The weaknesses I see most are over-privileged tools and misconfigured authorization boundaries.
+  - title: A playbook for testing MCP
+    text: I built a workshop that walks through my method and toolset for an MCP pentest, and the issues these setups tend to have.
+  - title: A CVE program built from scratch
+    text: "I helped Avaya’s security team establish its status as a CVE Numbering Authority, working with MITRE. I drafted the response process for vulnerabilities reported from outside: how each report was handled, which product teams got involved, and the agreed fix timelines by severity. In the early days, I published CVEs and saw them through to the NVD, then trained new team members to do the same."

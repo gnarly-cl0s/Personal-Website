@@ -1,0 +1,8 @@
+{{- /* Link to this page in the other language, or to that language's homepage. */ -}}
+{{- $page := . -}}
+{{- range site.Home.Translations -}}
+  {{- $target := . -}}
+  {{- $lang := .Language.Lang -}}
+  {{- range where $page.Translations "Language.Lang" $lang }}{{ $target = . }}{{ end -}}
+  <a href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}">{{ .Language.LanguageName }}</a>
+{{- end -}}

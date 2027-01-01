@@ -1,0 +1,26 @@
+skip_to_content: Skip to content
+nav_main: Main
+nav_work: Work
+nav_experience: Experience
+nav_writing: Writing
+nav_contact: Contact
+at_a_glance: At a glance
+all_posts: All posts
+back_to_posts: All posts
+on_this_page: On this page
+previous_post: Previous
+next_post: Next
+share: Share
+share_email: Email
+search_label: Search posts
+search_button: Search
+search_title: Search
+search_none: No posts match that search.
+search_error: Search isn’t available right now.
+no_posts: Nothing here yet.
+minutes_read: "{{ .Count }} min read"
+copy: Copy
+copied: Copied
+not_found_title: Page not found
+not_found_text: That page doesn’t exist, or it has moved.
+not_found_home: Go to the homepage

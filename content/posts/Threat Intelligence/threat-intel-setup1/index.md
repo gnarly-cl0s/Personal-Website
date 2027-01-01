@@ -1,5 +1,6 @@
 ---
 title: "Threat Intel Setup Part 1 (Graylog & PFSense)"
+linkTitle: "Part 1: Collecting pfSense and Suricata logs"
 date: 2025-02-06T08:00:00-08:00
 hero: hero.jpg
 description: This guide is the first in the series on how to push logs from pfSense (an open-source firewall) into Graylog (an open-source log aggregator and parser). Once the logs are ingested, Graylog pipelines will be used to enrich the firewall data, which will then be visualized in a Grafana dashboard for insightful log metrics. 

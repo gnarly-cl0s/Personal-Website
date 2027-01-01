@@ -1,0 +1,16 @@
+{{- $home := site.Home.RelPermalink -}}
+<header class="site-header wrap">
+  <a class="brand" href="{{ $home }}">
+    {{- with resources.Get "images/site/logo.png" }}
+    <img src="{{ .RelPermalink }}" alt="" width="38" height="39">
+    {{- end }}
+    {{ site.Title }}
+  </a>
+  <nav class="site-nav" aria-label="{{ i18n "nav_main" }}">
+    <a href="{{ $home }}#work">{{ i18n "nav_work" }}</a>
+    <a href="{{ $home }}#experience">{{ i18n "nav_experience" }}</a>
+    <a href="{{ $home }}#writing">{{ i18n "nav_writing" }}</a>
+    {{ partial "site/lang-link.html" . }}
+    <a class="nav-contact" href="#contact">{{ i18n "nav_contact" }}</a>
+  </nav>
+</header>

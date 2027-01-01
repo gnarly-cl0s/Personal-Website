@@ -1,0 +1,11 @@
+# "Trabajo destacado" en la página principal. La sección desaparece si falta este archivo.
+heading: Trabajo destacado
+items:
+  - title: Deserialización de Java en productos SIP empresariales
+    text: Durante pruebas autorizadas encontré deserialización insegura de Java en productos que usan SIP en entornos empresariales, y demostré que podía llevar a la ejecución remota de código. Es el hallazgo del que más orgulloso estoy.
+  - title: Agentes de IA con demasiado poder
+    text: En pruebas recientes de MCP y de comunicación entre agentes encontré fallas de tipo confused deputy, en las que un agente usa su acceso a favor de alguien que no debería tenerlo, y acciones que se ejecutaban sin aprobación humana. Las debilidades que más veo son herramientas con privilegios excesivos y límites de autorización mal configurados.
+  - title: Una guía práctica para probar MCP
+    text: Creé un taller que recorre mi método y mis herramientas para un pentest de MCP, y los problemas que suelen tener estas implementaciones.
+  - title: Un programa de CVE creado desde cero
+    text: "Ayudé al equipo de seguridad de Avaya a establecerse como autoridad de numeración de CVE, en colaboración con MITRE. Redacté el proceso de respuesta para las vulnerabilidades reportadas desde fuera: cómo se manejaba cada reporte, qué equipos de producto participaban y los plazos de corrección acordados según la severidad. Al principio publicaba CVE y les daba seguimiento hasta que aparecían en la NVD; después capacité a los nuevos miembros del equipo para hacer lo mismo."

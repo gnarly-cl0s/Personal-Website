@@ -1,0 +1,38 @@
+{{- /* Used by every list page: posts, a series, tags and categories. */ -}}
+{{- $isPosts := and .IsSection (eq .RelPermalink ("posts/" | relLangURL)) -}}
+<div class="page wrap">
+  <div class="page-head">
+    {{- if not $isPosts }}
+    <a class="back" href="{{ "posts/" | relLangURL }}">← {{ i18n "back_to_posts" }}</a>
+    {{- end }}
+    <h1 class="h-page">{{ if $isPosts }}{{ i18n "nav_writing" }}{{ else }}{{ .Params.seriesTitle | default .Title }}{{ end }}</h1>
+    {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    {{- if $isPosts }}{{ partial "site/search-form.html" . }}{{ end }}
+  </div>
+
+  {{- if eq .Kind "taxonomy" }}
+  <ul class="ruled terms">
+    {{- range .Pages.ByTitle }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><span class="muted">{{ len .Pages }}</span></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  {{- $posts := where .RegularPagesRecursive "Layout" "!=" "search" }}
+  {{- $paginator := .Paginate $posts (site.Params.features.pagination.maxPostsPerPage | default 10) }}
+  {{- with $paginator.Pages }}
+  <ul class="ruled post-list">
+    {{- range . }}
+    <li>
+      <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ i18n "minutes_read" .ReadingTime }}</p>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="excerpt">{{ .Description | default (.Summary | plainify) }}</p>
+      {{- partial "site/tags.html" . }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p>{{ i18n "no_posts" }}</p>
+  {{- end }}
+  {{- template "_internal/pagination.html" . }}
+  {{- end }}
+</div>

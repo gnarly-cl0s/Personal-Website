@@ -1,0 +1,16 @@
+{{- $contact := (index site.Data site.Language.Lang).home.contact -}}
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="pitch">
+      <h2>{{ $contact.heading }}</h2>
+      {{- with $contact.email }}
+      <p><a href="mailto:{{ . }}">{{ . }}</a></p>
+      {{- end }}
+    </div>
+    <div class="footer-links">
+      <a href="{{ $contact.linkedin }}">LinkedIn</a>
+      <a href="{{ $contact.github }}">GitHub</a>
+      {{ partial "site/lang-link.html" . }}
+    </div>
+  </div>
+</footer>

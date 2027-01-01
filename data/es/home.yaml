@@ -1,0 +1,100 @@
+# Texto de la página principal y del pie de página.
+intro:
+  name: Carlos Marquez
+  before: Hackeo
+  # Exactamente cinco frases: la animación en site.css cuenta con cinco.
+  rotating:
+    - agentes y apps de IA,
+    - redes,
+    - servidores MCP,
+    - servicios en la nube,
+    - APIs web,
+  after: y luego ayudo a corregir las fallas.
+  text: Soy ingeniero de seguridad ofensiva con enfoque en IA. En Coalfire pongo a prueba redes, plataformas en la nube y agentes de IA, y suelen elegirme para los proyectos difíciles en los que no hay un manual que seguir. Antes ayudé a Avaya a convertirse en una autoridad de numeración de CVE (CNA) y dirigí el programa.
+  # Pon el PDF en static/files y su ruta aquí, como /files/resume.pdf. El botón no aparece mientras esté vacío.
+  resume: ""
+  resumeLabel: Currículum (PDF)
+
+glance:
+  - label: Divulgación
+    value: Dirigí una autoridad de numeración de CVE, con unos 300 avisos al año
+  - label: Certificaciones ofensivas
+    value: OSCP y OSWP
+  - label: Certificaciones de nube
+    value: CKA, AZ-500 y Google Cloud Security Engineer
+  - label: En seguridad desde
+    value: "2016"
+
+work:
+  heading: Qué pongo a prueba
+  main:
+    title: Sistemas de IA y agentes
+    text: "Hago pruebas adversarias contra aplicaciones con LLM, servidores MCP y agentes que colaboran mediante A2A, incluidas las fallas en su lógica de negocio. Parto del OWASP LLM Top 10 y, cuando logro explotar algo, uso MITRE ATLAS para mapear los pasos que llevaron hasta ahí. Las preguntas que respondo para un equipo:"
+    questions:
+      - question: ¿Puede un texto no confiable controlar el modelo?
+        topic: Prompt injection
+      - question: ¿Se le puede convencer de usar mal sus herramientas?
+        topic: Abuso de herramientas y agentes
+      - question: ¿Puede llegar a datos que el usuario no puede ver?
+        topic: Límites de autorización
+  others:
+    - title: Aplicaciones web y APIs
+      text: Explotación manual apoyada en mis propias herramientas en Python, incluidos fuzzers y clientes para servicios gRPC que los escáneres no cubren.
+    - title: Redes internas y externas
+      text: Pentests que muestran qué puede alcanzar un atacante desde internet y hasta dónde podría llegar una vez dentro, incluso a través de Active Directory.
+    - title: Nube y Kubernetes
+      text: Evaluaciones de nube y pentests en nubes públicas y privadas, además de revisiones de clústeres que cubren RBAC, políticas de red y protección de cargas de trabajo.
+    - title: Estándares y cumplimiento
+      text: Pentests que siguen PTES y NIST SP <span class="nowrap">800-115</span>, alineados con PCI DSS y FedRAMP cuando el cliente lo necesita. Cada hallazgo incluye su puntaje CVSS y una solución que los ingenieros pueden aplicar.
+
+experience:
+  heading: Experiencia
+  jobs:
+    - name: Coalfire
+      role: Consultor sénior, pentester
+      dates: Mayo de 2021 al presente, remoto
+      points:
+        - Pongo a prueba aplicaciones con LLM, servidores MCP y agentes que se comunican mediante A2A en busca de prompt injection, abuso de herramientas, fallas de lógica de negocio y límites de autorización rotos.
+        - Realizo evaluaciones de nube y pentests internos, externos, de aplicaciones y de APIs, puntúo los hallazgos con CVSS y guío a los ingenieros del cliente en las correcciones.
+        - Desarrollo automatización en Python, Bash y PowerShell para fuzzing y pruebas de protocolos, incluidas herramientas propias para gRPC.
+        - Reviso la calidad de los informes del equipo, soy mentor de pentesters junior y diseño capacitaciones, incluido un taller sobre cómo hacer un pentest de MCP.
+    - name: Avaya
+      role: Ingeniero de seguridad
+      dates: Julio de 2016 a mayo de 2021
+      points:
+        - "Redacté el proceso de respuesta para vulnerabilidades reportadas desde fuera y dirigí el programa de autoridad de numeración de CVE: asigné CVE, puntué la severidad y di seguimiento a las correcciones con investigadores y equipos de producto."
+        - Publiqué unos 300 avisos de seguridad al año para informar a los clientes qué productos estaban afectados y cuándo esperar una corrección.
+        - Escribí automatización en Python que incorporaba avisos de proveedores al seguimiento de la lista de materiales de software (SBOM).
+        - Planifiqué evaluaciones con OWASP ASVS y reforcé servicios de Docker y Kubernetes con AppArmor, seccomp y RBAC.
+    - name: Cal Poly Pomona
+      text: Licenciatura (BS) en Computer Information Security, 2016
+
+writing:
+  heading: Artículos
+
+tools:
+  heading: Herramientas que uso
+  groups:
+    - label: IA
+      value: MCP Inspector, A2A Inspector, OWASP LLM Top 10, MITRE ATLAS
+    - label: Ofensivas
+      value: Burp Suite Pro, Bruno, Nmap, Metasploit, Nessus
+    - label: Código
+      value: Python, Bash, PowerShell, Git
+    - label: Plataformas
+      value: Kubernetes, Docker, Azure, GCP, AWS, Oracle Cloud
+    - label: Laboratorio en casa
+      value: Proxmox, OpenTofu, pfSense, Graylog, Grafana
+
+lab:
+  heading: También en el laboratorio
+  items:
+    - title: Un cyber range vulnerable a propósito
+      text: "Mantengo sistemas vulnerables a propósito para validar un banco de pruebas que estoy construyendo. Mide cómo los LLM manejan tareas de ciberseguridad, como encontrar vulnerabilidades: cuándo se niegan y qué hacen cuando no se niegan. Todavía está en desarrollo."
+
+contact:
+  heading: ¿Quieres intercambiar ideas sobre seguridad en IA?
+  # La línea de correo no aparece mientras esté vacía.
+  email: ""
+  linkedin: https://www.linkedin.com/in/carlos-marquez-3b057390/
+  github: https://github.com/gnarly-cl0s

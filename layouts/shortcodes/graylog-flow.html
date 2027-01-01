@@ -1,0 +1,11 @@
+{{- /* How a log message travels through Graylog. Replaces a Mermaid diagram that needed a large script. */ -}}
+<div class="flow">
+  <div><span>PFsense and Suricata Syslog Messages</span><small>↓ UDP Port 5143</small></div>
+  <div><span>Syslog-UDP Input Interface on Graylog</span><small>↓</small></div>
+  <div><span>Streams</span></div>
+  <div class="flow-split">
+    {{- range slice (slice "pfsense_alerts" "Alerts") (slice "pfsense_filterlog" "Filterlog") (slice "pfsense_suricata" "Suricata") }}
+    <div><small>↓ index={{ index . 0 }}</small><span>Pipeline {{ index . 1 }}</span><small>↓</small><span>Stage 0 and 1</span><small>↓</small><span>Rules</span></div>
+    {{- end }}
+  </div>
+</div>

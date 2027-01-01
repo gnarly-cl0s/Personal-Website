@@ -1,78 +1,139 @@
-<!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}">
-  <head>
-    <title>{{- .Site.Title -}}</title>
-    {{ $siteDescription := .Site.Params.description }}
-    {{ if (index .Site.Data .Site.Language.Lang).site }}
-      {{ $siteConfig := (index .Site.Data .Site.Language.Lang).site }}
-      {{ if $siteConfig.description }}
-        {{ $siteDescription = $siteConfig.description }}
-      {{ end }}
-    {{ end }}
-    <meta name="description" content="{{ $siteDescription }}" />
-    
-    <!-- import common headers -->
-    {{- partial "header.html" . -}}
-    {{- partial "opengraph.html" . -}}
-    
-    <!--================= add analytics if enabled =========================-->
-    {{- partial "analytics.html" . -}}
-    <script>
-      theme = localStorage.getItem('theme-scheme') || localStorage.getItem('darkmode:color-scheme') || 'light';
-      if (theme == 'system') {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          theme = 'dark';
-        } else {
-          theme = 'light';
-        }
-      }
-      document.documentElement.setAttribute('data-theme', theme);
-    </script>
-  </head>
-  <body data-bs-spy="scroll" data-bs-target="#top-navbar" data-bs-offset="100">
+{{ define "content" }}
+{{- $data := index site.Data site.Language.Lang -}}
+{{- $home := $data.home -}}
+<section class="intro wrap">
+  <p class="name">{{ $home.intro.name }}</p>
+  <h1>{{ $home.intro.before }}
+    <span class="swap">
+      {{- range $i, $phrase := $home.intro.rotating }}
+      <span{{ if $i }} aria-hidden="true"{{ end }}>{{ $phrase }}</span>
+      {{- end }}
+    </span>
+    <span class="after">{{ $home.intro.after }}</span></h1>
+  <div class="intro-row">
+    <p>{{ $home.intro.text }}</p>
+    <div class="intro-links">
+      {{- with $home.intro.resume }}
+      <a class="button" href="{{ . }}">{{ $home.intro.resumeLabel }}</a>
+      {{- end }}
+      <a{{ if not $home.intro.resume }} class="button"{{ end }} href="{{ $home.contact.linkedin }}">LinkedIn</a>
+      <a href="{{ $home.contact.github }}">GitHub</a>
+    </div>
+  </div>
+</section>
 
-    <!--- NAVBAR ------------------------->
-    {{- partial "navigators/navbar.html" . -}}
+<section class="glance" aria-label="{{ i18n "at_a_glance" }}">
+  <dl class="wrap">
+    {{- range $home.glance }}
+    <div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+    {{- end }}
+  </dl>
+</section>
 
-    <!--- ADD HOME SECTION ---------------->
-    {{- partial "sections/home.html" . -}}
+<section class="band wrap" id="work">
+  <h2 class="h-section">{{ $home.work.heading }}</h2>
+  <div class="columns">
+    <div class="col-main work-main">
+      <h3>{{ $home.work.main.title }}</h3>
+      <p>{{ $home.work.main.text }}</p>
+      <ul class="ruled questions">
+        {{- range $home.work.main.questions }}
+        <li>{{ .question }} <span class="muted">{{ .topic }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="col-side stack">
+      {{- range $home.work.others }}
+      <div><h3>{{ .title }}</h3><p>{{ .text | safeHTML }}</p></div>
+      {{- end }}
+    </div>
+  </div>
+</section>
 
-    <!--- ADD OPTIONAL SECTIONS ----------->
-    {{ $sections:= site.Data.sections }}
-    {{ if (index site.Data site.Language.Lang).sections }}
-      {{ $sections = (index site.Data site.Language.Lang).sections }}
-    {{ end }}
+{{- with $data.selected }}
+<section class="panel" id="selected">
+  <div class="band wrap">
+    <h2 class="h-section">{{ .heading }}</h2>
+    <div class="cards">
+      {{- range .items }}
+      <article><h3 class="h-item">{{ .title }}</h3><p>{{ .text }}</p></article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
 
-    {{ if $sections }}
-      {{ $background:= "bg-primary"}}
-      {{ range sort $sections "section.weight" }}
-        {{ if .section.enable }}
-          <div class="container-fluid section-holder d-flex {{ $background }}">
-            {{ if .section.template }}
-              {{- partial .section.template . -}}
-            {{ else }}
-              {{- partial (printf "sections/%s.html" (replace (lower .section.id) " " "-")) . -}}
-            {{ end }}
-          </div>
-          <!--- alter background color for next section --->
-          {{ if eq $background "bg-primary" }}
-            {{ $background = "bg-secondary" }}
-          {{ else }}
-            {{ $background = "bg-primary" }}
-          {{end}}
-        {{ end }}
-      {{ end }}
-    {{ end }}
+<section id="experience">
+  <div class="band wrap">
+    <h2 class="h-section">{{ $home.experience.heading }}</h2>
+    <div class="jobs">
+      {{- range $home.experience.jobs }}
+      <article>
+        <div class="who">
+          <h3>{{ .name }}</h3>
+          {{- with .role }}<p class="role">{{ . }}</p>{{ end }}
+          {{- with .dates }}<p class="dates muted">{{ . }}</p>{{ end }}
+        </div>
+        {{- with .points }}
+        <ul class="what">
+          {{- range . }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        {{- with .text }}<p class="what">{{ . }}</p>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
 
-    <!--- ADD FOOTER ----------------------->
-    {{ $footerTemplate:= site.Params.footer.template | default "footer.html" }}
-    {{- partial $footerTemplate . -}}
-
-    <!--- ADD COMMON SCRIPTS --------------->
-    {{ partial "scripts.html" . }}
-
-    <!------ ADD SUPPORT LINKS -------->
-    {{- partial "misc/support.html" . -}}
-
-  </body>
-</html>
+<section class="panel" id="writing">
+  <div class="band wrap columns">
+    <div class="col-main">
+      <h2 class="h-section">{{ $home.writing.heading }}</h2>
+      {{- with site.GetPage "/posts" }}
+        {{- /* Each folder of posts is a series, oldest part first. */ -}}
+        {{- range .Sections }}
+      <div class="series">
+        <h3 class="h-item">{{ .Params.seriesTitle | default .Title }}</h3>
+        {{- with .Description }}<p>{{ . }}</p>{{ end }}
+        <ol class="ruled">
+          {{- range .RegularPages.ByDate }}
+          <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ol>
+      </div>
+        {{- end }}
+        {{- /* Single posts, newest first. Set hideOnHome: true in a post to skip it. */ -}}
+        {{- with where .RegularPages "Params.hideonhome" "!=" true }}
+      <div class="series">
+        <ul class="ruled">
+          {{- range first 5 .ByDate.Reverse }}
+          <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+        {{- end }}
+      <p class="all-posts"><a href="{{ .RelPermalink }}">{{ i18n "all_posts" }}</a></p>
+      {{- end }}
+    </div>
+    <div class="col-side">
+      <h2 class="h-minor">{{ $home.tools.heading }}</h2>
+      <dl class="tools">
+        {{- range $home.tools.groups }}
+        <div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+        {{- end }}
+      </dl>
+    </div>
+    <div class="col-full">
+      <h2 class="h-minor">{{ $home.lab.heading }}</h2>
+      <div class="cards">
+        {{- range $home.lab.items }}
+        <article><h3 class="h-item">{{ .title }}</h3><p>{{ .text }}</p></article>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

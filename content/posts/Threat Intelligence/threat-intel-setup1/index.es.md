@@ -1,5 +1,6 @@
 ---
 title: "Configuración de inteligencia de amenazas, parte 1 (Graylog y PFSense)"
+linkTitle: "Parte 1: Recopilar registros de pfSense y Suricata"
 date: 2025-02-06T08:00:00-08:00
 description: Esta guía es la primera de una serie sobre cómo enviar registros desde pfSense (un firewall de código abierto) a Graylog (un analizador y agregador de registros de código abierto). Una vez que se ingieren los registros, se utilizarán los pipelines de Graylog para enriquecer los datos del firewall, que luego se visualizarán en un panel de Grafana para obtener métricas de registro útiles.
 menu:

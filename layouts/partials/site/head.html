@@ -1,0 +1,48 @@
+{{- $data := (index site.Data site.Language.Lang).site -}}
+{{- $isSearch := eq .Layout "search" -}}
+{{- $title := printf "%s | %s" .Title site.Title -}}
+{{- if .IsHome }}{{ $title = printf "Carlos Marquez | %s" site.Title }}{{ end -}}
+{{- $description := $data.description -}}
+{{- if not (or .IsHome $isSearch) }}{{ with .Description }}{{ $description = . }}{{ end }}{{ end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+{{- if or $isSearch (eq .Kind "404") }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ with .Params.relcanonical }}{{ . | absLangURL }}{{ else }}{{ .Permalink }}{{ end }}">
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- /* Link preview: the post's own image, or the logo centered on a 1200x630 card. */ -}}
+{{- $preview := "" -}}
+{{- if .IsPage }}{{ with .Resources.GetMatch "hero.*" }}{{ $preview = .Fill "1200x630 webp q80" }}{{ end }}{{ end -}}
+{{- if not $preview }}
+  {{- with resources.Get "images/site/main-logo.png" }}
+    {{- $preview = .Filter (images.Padding 62 352 62 353 "#0a1627") }}
+  {{- end }}
+{{- end }}
+<meta property="og:title" content="{{ if .IsHome }}{{ $title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:image" content="{{ $preview.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
+
+{{- with resources.Get site.Params.logo.favicon }}
+<link rel="icon" type="image/png" href="{{ (.Resize "42x").RelPermalink }}">
+{{- end }}
+{{- with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+{{- with resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{ partial "analytics.html" . }}

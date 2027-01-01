@@ -1,17 +1,7 @@
-<img src="{{ .Get "src"}}"
-    {{ if .Get "title"}}
-        alt="{{.Get "title"}}"
-    {{end}}
-    {{ if .Get "width"}}
-        width="{{.Get "width"}}"
-    {{end}}
-    {{ if .Get "height"}}
-        height="{{.Get "height"}}"
-    {{end}}
-    {{ if .Get "float"}}
-        style="float: {{.Get "float"}};"
-    {{end}}
-    {{ if .Get "align"}}
-        class="{{.Get "align"}}"
-    {{end}}
->
+{{- /* width is the largest size shown. The real proportions come from the file, so nothing looks stretched. */ -}}
+{{- $src := .Get "src" -}}
+{{- $width := int (.Get "width" | default 740) -}}
+{{- $image := .Page.Resources.GetMatch $src -}}
+<img src="{{ with $image }}{{ .RelPermalink }}{{ else }}{{ $src }}{{ end }}" alt="{{ .Get "title" }}" width="{{ $width }}"
+  {{- with $image }}{{ if ne .MediaType.SubType "svg" }} height="{{ div (mul $width .Height) .Width }}"{{ end }}{{ end }}
+  {{- with .Get "float" }} style="float: {{ . }}"{{ end }} loading="lazy" decoding="async">
