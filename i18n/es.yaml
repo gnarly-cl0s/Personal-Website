@@ -1,0 +1,26 @@
+skip_to_content: Saltar al contenido
+nav_main: Principal
+nav_work: Trabajo
+nav_experience: Experiencia
+nav_writing: Artículos
+nav_contact: Contacto
+at_a_glance: En resumen
+all_posts: Todos los artículos
+back_to_posts: Todos los artículos
+on_this_page: En esta página
+previous_post: Anterior
+next_post: Siguiente
+share: Compartir
+share_email: Correo
+search_label: Buscar artículos
+search_button: Buscar
+search_title: Buscar
+search_none: Ningún artículo coincide con esa búsqueda.
+search_error: La búsqueda no está disponible en este momento.
+no_posts: Todavía no hay nada aquí.
+minutes_read: "{{ .Count }} min de lectura"
+copy: Copiar
+copied: Copiado
+not_found_title: Página no encontrada
+not_found_text: Esa página no existe o cambió de dirección.
+not_found_home: Ir a la página principal

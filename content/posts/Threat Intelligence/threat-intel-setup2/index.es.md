@@ -1,5 +1,6 @@
 ---
 title: "Configuración de inteligencia de amenazas, parte 2 (Graylog)"
+linkTitle: "Parte 2: Analizar y ubicar el tráfico en Graylog"
 date: 2025-02-06T09:00:00-08:00
 hero: hero.jpg
 description: Esta guía es la segunda de la serie donde se configurarán configuraciones adicionales de Graylog para ayudar a analizar los mensajes de registro entrantes de PFSense y Suricata. Se importarán extractores a Graylog para ayudar a analizar los datos de PFSense y configurar el servicio para asignaciones de puertos y búsquedas de IP geográficas.
@@ -106,20 +107,7 @@ Observe cómo los flujos están configurados actualmente con el índice predeter
 En este punto, puede continuar con la última parte de esta serie, donde instalamos Grafana en nuestra instancia de Graylog y comenzamos a analizar cómo crear paneles con nuestros datos analizados, o puede continuar leyendo a continuación, donde proporciono contexto adicional sobre lo que contiene el paquete de contenido y cómo está todo configurado.
 
 # 4. Desglose del paquete de contenido
-{{< mermaid align="center" >}}
-graph TD;
-    A(PFsense and Suricata Syslog Messages) -->|UDP Port 5143| B(Syslog-UDP Input Interface on Graylog)
-    B --> C{Streams}
-    C -->|index=pfsense_alerts| D(Pipeline Alerts)
-    C -->|index=pfsense_filterlog| E(Pipeline Filterlog)
-    C -->|index=pfsense_suricata| F(Pipeline Suricata)
-    D --> G{Stage 0 and 1} 
-    E --> H{Stage 0 and 1}
-    F --> I{Stage 0 and 1}
-    G --> L{Rules}
-    H --> M{Rules}
-    I --> N{Rules}
-{{< /mermaid >}}
+{{< graylog-flow >}}
 
 Graylog comienza exponiendo las entradas de varias fuentes de registro. A medida que se reciben los mensajes de registro, Graylog los enruta a flujos específicos. Este proceso de enrutamiento se rige por reglas asociadas con cada flujo, que definen los criterios para determinar qué mensajes deben dirigirse a qué flujos.
 {{< img src="/posts/threat-intelligence/threat-intel-setup2/stream-rule.png" height="350" width="500" align="center" title="Stream Rule" >}} 

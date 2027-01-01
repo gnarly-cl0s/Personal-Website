@@ -1,0 +1,100 @@
+# Text for the homepage and the footer.
+intro:
+  name: Carlos Marquez
+  before: I break
+  # Exactly five phrases: the animation timing in site.css expects five.
+  rotating:
+    - AI agents & apps,
+    - networks,
+    - MCP servers,
+    - cloud services,
+    - web APIs,
+  after: then help teams fix them.
+  text: I’m an offensive security engineer with a focus on AI. At Coalfire, I test networks, cloud platforms and AI agents, and I’m often picked for the challenging engagements where there’s no playbook to follow. Before that, I helped Avaya become a CVE Numbering Authority and led the program.
+  # Put the PDF in static/files and its path here, such as /files/resume.pdf. The button stays hidden while this is empty.
+  resume: ""
+  resumeLabel: Resume (PDF)
+
+glance:
+  - label: Disclosure
+    value: Led a CVE Numbering Authority, about 300 advisories a year
+  - label: Offensive certifications
+    value: OSCP and OSWP
+  - label: Cloud certifications
+    value: CKA, AZ-500 and Google Cloud Security Engineer
+  - label: In security since
+    value: "2016"
+
+work:
+  heading: What I test
+  main:
+    title: AI and agent systems
+    text: "I run adversarial tests against LLM applications, MCP servers and agents that work together over A2A, including flaws in their business logic. The OWASP LLM Top 10 is my baseline, and when I find an exploit, I use MITRE ATLAS to map the steps that led to it. The questions I answer for a team:"
+    questions:
+      - question: Can untrusted text steer the model?
+        topic: Prompt injection
+      - question: Can it be talked into misusing its tools?
+        topic: Tool and agent abuse
+      - question: Can it reach data the user can’t?
+        topic: Authorization boundaries
+  others:
+    - title: Web apps and APIs
+      text: Manual exploitation backed by my own Python tooling, including fuzzers and clients for gRPC services that scanners don’t handle.
+    - title: Internal and external networks
+      text: Pentests that show what an attacker can reach from the internet, and how far they could get once inside, including through Active Directory.
+    - title: Cloud and Kubernetes
+      text: Cloud assessments and penetration tests across public and private cloud, plus cluster reviews covering RBAC, network policy and workload hardening.
+    - title: Standards and compliance
+      text: Pentests that follow PTES and NIST SP <span class="nowrap">800-115</span>, aligned with PCI DSS and FedRAMP where clients need it. Findings come with CVSS scores and fixes engineers can act on.
+
+experience:
+  heading: Experience
+  jobs:
+    - name: Coalfire
+      role: Senior Consultant, Penetration Tester
+      dates: May 2021 to now, remote
+      points:
+        - Test LLM applications, MCP servers and agents that communicate over A2A for prompt injection, tool abuse, business logic flaws and broken authorization boundaries.
+        - Run cloud assessments and internal, external, application and API penetration tests, score findings with CVSS and guide client engineers through the fixes.
+        - Build Python, Bash and PowerShell automation for fuzzing and protocol testing, including custom gRPC tooling.
+        - Review team reports for quality, mentor junior testers and design training, including a workshop on how to run an MCP pentest.
+    - name: Avaya
+      role: Security Engineer
+      dates: July 2016 to May 2021
+      points:
+        - "Drafted the response process for externally reported vulnerabilities and led the CVE Numbering Authority program: assigned CVEs, scored severity and tracked fixes with researchers and product teams."
+        - Published about 300 security advisories a year, telling customers which products were affected and when to expect a fix.
+        - Wrote Python automation that pulled vendor advisories into software bill of materials tracking.
+        - Planned OWASP ASVS assessments and hardened Docker and Kubernetes services with AppArmor, seccomp and RBAC.
+    - name: Cal Poly Pomona
+      text: BS in Computer Information Security, 2016
+
+writing:
+  heading: Writing
+
+tools:
+  heading: Tools I reach for
+  groups:
+    - label: AI
+      value: MCP Inspector, A2A Inspector, OWASP LLM Top 10, MITRE ATLAS
+    - label: Offensive
+      value: Burp Suite Pro, Bruno, Nmap, Metasploit, Nessus
+    - label: Code
+      value: Python, Bash, PowerShell, Git
+    - label: Platforms
+      value: Kubernetes, Docker, Azure, GCP, AWS, Oracle Cloud
+    - label: Home lab
+      value: Proxmox, OpenTofu, pfSense, Graylog, Grafana
+
+lab:
+  heading: Also in the home lab
+  items:
+    - title: A cyber range that’s vulnerable on purpose
+      text: "I run intentionally vulnerable systems to test a harness I’m building. It benchmarks how LLMs handle cybersecurity tasks such as finding vulnerabilities: when they refuse, and what they do when they don’t. It’s a work in progress."
+
+contact:
+  heading: Want to compare notes on AI security?
+  # The email line stays hidden while this is empty.
+  email: ""
+  linkedin: https://www.linkedin.com/in/carlos-marquez-3b057390/
+  github: https://github.com/gnarly-cl0s

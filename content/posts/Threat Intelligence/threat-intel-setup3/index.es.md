@@ -1,5 +1,6 @@
 ---
 title: "Configuración de inteligencia de amenazas, parte 3 (Grafana)"
+linkTitle: "Parte 3: Paneles en Grafana"
 date: 2025-02-06T10:50:00-08:00
 hero: hero.jpg
 description: En esta última entrega de nuestra serie, exploraremos el panel de control de Grafana actualizado, diseñado específicamente para este proyecto. Puede descargar y personalizar el panel de control para que se ajuste a sus necesidades una vez que se hayan conectado las fuentes de datos para cada índice en su instancia de Graylog.

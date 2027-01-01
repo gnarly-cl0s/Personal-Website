@@ -1,7 +1,8 @@
 ---
 title: "Introducción"
+hideOnHome: true
 date: 2025-02-06T07:25:00-08:00
-description: Introduction to Sample Post
+description: Quién soy y qué encontrarás en Home Lab Hacker.
 menu:
   sidebar:
     name: Introducción

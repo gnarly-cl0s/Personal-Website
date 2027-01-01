@@ -1,5 +1,6 @@
 ---
 title: "Threat Intel Setup Part 3 (Grafana)"
+linkTitle: "Part 3: Dashboards in Grafana"
 date: 2025-02-06T10:50:00-08:00
 hero: hero.jpg
 description: In this final installment of our series, we'll explore the updated Grafana dashboard specifically designed for this project. You can download and customize the dashboard to fit your needs once the data sources have been connected for each index in your Graylog instance.

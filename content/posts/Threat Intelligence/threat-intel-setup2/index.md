@@ -1,5 +1,6 @@
 ---
 title: "Threat Intel Setup Part 2 (Graylog)"
+linkTitle: "Part 2: Parsing and locating traffic in Graylog"
 date: 2025-02-06T09:00:00-08:00
 hero: hero.jpg
 description: This guide is the second in the series where additional Graylog settings will be configured to help parse incoming log messages from PFSense and Suricata. Extractors will be imported into Graylog to help parse PFSense data as well as setup service for Port Mappings and Geo IP look ups. 
@@ -106,20 +107,7 @@ Notice how the Streams are currently configured with Default index set which wil
 At this point you can either continue to the last part of this series where we install Grafana into our Graylog instance and start looking into making dashboards with our parsed data or you can continue to read below where I provide some additional context into what the content pack contains and how everything is setup.
 
 # 4. Content Pack Breakdown
-{{< mermaid align="center" >}}
-graph TD;
-    A(PFsense and Suricata Syslog Messages) -->|UDP Port 5143| B(Syslog-UDP Input Interface on Graylog)
-    B --> C{Streams}
-    C -->|index=pfsense_alerts| D(Pipeline Alerts)
-    C -->|index=pfsense_filterlog| E(Pipeline Filterlog)
-    C -->|index=pfsense_suricata| F(Pipeline Suricata)
-    D --> G{Stage 0 and 1} 
-    E --> H{Stage 0 and 1}
-    F --> I{Stage 0 and 1}
-    G --> L{Rules}
-    H --> M{Rules}
-    I --> N{Rules}
-{{< /mermaid >}}
+{{< graylog-flow >}}
 
 Graylog starts by exposing inputs for various log sources. As log messages are received, Graylog then routes them into specific streams. This routing process is governed by rules associated with each stream, which define the criteria for determining which messages should be directed to which streams.
 {{< img src="stream-rule.png" height="350" width="500" align="center" title="Stream Rule" >}} 
